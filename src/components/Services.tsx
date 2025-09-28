@@ -31,15 +31,19 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="py-20 bg-white">
-      <div className="container mx-auto px-4">
+    <section id="services" className="py-20 bg-cosmic-black relative overflow-hidden">
+      {/* Cosmic Background Effects */}
+      <div className="absolute inset-0 bg-gradient-space opacity-20"></div>
+      <div className="absolute top-0 left-0 w-full h-full starfield opacity-10"></div>
+      
+      <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-brand-dark mb-4">
-            Our <span className="text-brand-primary">Services</span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            Our <span className="neon-text-blue animate-pulse-neon">Services</span>
           </h2>
-          <p className="text-xl text-brand-neutral max-w-3xl mx-auto">
-            We offer comprehensive technology solutions to help your business thrive in the digital landscape.
+          <p className="text-xl text-cosmic-gray max-w-3xl mx-auto">
+            We forge comprehensive technology solutions across the cosmos to help your business thrive in the infinite digital universe.
           </p>
         </div>
 
@@ -48,24 +52,24 @@ const Services = () => {
           {services.map((service, index) => (
             <Card 
               key={index} 
-              className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-brand-primary/20 hover:-translate-y-2"
+              className="group hover:shadow-xl transition-all duration-300 border-2 border-cosmic-deep hover:border-neon-purple/50 hover:-translate-y-2 bg-cosmic-dark/80 backdrop-blur-sm neon-glow-purple hover:neon-glow-blue"
             >
               <CardHeader className="text-center pb-4">
-                <div className="mx-auto mb-4 w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center group-hover:bg-brand-primary/20 transition-colors">
-                  <service.icon className="w-8 h-8 text-brand-primary" />
+                <div className="mx-auto mb-4 w-16 h-16 bg-neon-blue/20 rounded-full flex items-center justify-center group-hover:bg-neon-purple/30 transition-colors animate-glow">
+                  <service.icon className="w-8 h-8 text-neon-blue group-hover:text-neon-purple transition-colors" />
                 </div>
-                <CardTitle className="text-2xl font-bold text-brand-dark group-hover:text-brand-primary transition-colors">
+                <CardTitle className="text-2xl font-bold text-cosmic-white group-hover:text-neon-blue transition-colors">
                   {service.title}
                 </CardTitle>
               </CardHeader>
               <CardContent className="pt-0">
-                <p className="text-brand-neutral mb-6 leading-relaxed">
+                <p className="text-cosmic-gray mb-6 leading-relaxed">
                   {service.description}
                 </p>
                 <ul className="space-y-2">
                   {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center text-sm text-brand-neutral">
-                      <div className="w-1.5 h-1.5 bg-brand-accent rounded-full mr-3"></div>
+                    <li key={idx} className="flex items-center text-sm text-cosmic-gray">
+                      <div className="w-1.5 h-1.5 bg-neon-cyan rounded-full mr-3 animate-pulse"></div>
                       {feature}
                     </li>
                   ))}
@@ -79,8 +83,8 @@ const Services = () => {
         <div className="text-center">
           <Button 
             size="lg"
-            variant="outline"
-            className="border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white px-8 py-4"
+            variant="cosmic"
+            className="px-8 py-4"
           >
             Discover More
           </Button>

@@ -20,13 +20,21 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         
-        // Brand colors for spdreamlabs
-        brand: {
-          primary: "hsl(var(--brand-primary))",
-          secondary: "hsl(var(--brand-secondary))",
-          accent: "hsl(var(--brand-accent))",
-          dark: "hsl(var(--brand-dark))",
-          neutral: "hsl(var(--brand-neutral))",
+        // Interstellar theme colors
+        cosmic: {
+          black: "hsl(var(--cosmic-black))",
+          dark: "hsl(var(--cosmic-dark))",
+          deep: "hsl(var(--cosmic-deep))",
+          white: "hsl(var(--cosmic-white))",
+          gray: "hsl(var(--cosmic-gray))",
+        },
+        neon: {
+          blue: "hsl(var(--neon-blue))",
+          purple: "hsl(var(--neon-purple))",
+          cyan: "hsl(var(--neon-cyan))",
+        },
+        space: {
+          purple: "hsl(var(--space-purple))",
         },
         
         primary: {
