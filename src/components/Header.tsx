@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,11 +17,11 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { href: "#home", label: "Home" },
-    { href: "#services", label: "Services" },
-    { href: "#products", label: "Products" },
-    { href: "#about", label: "About" },
-    { href: "#contact", label: "Contact" },
+    { href: "/", label: "Home" },
+    { href: "/services", label: "Services" },
+    { href: "/products", label: "Products" },
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
@@ -33,23 +35,27 @@ const Header = () => {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
+          <Link to="/" className="flex items-center space-x-2">
             <div className="w-8 h-8 bg-gradient-to-r from-neon-blue to-neon-purple rounded-lg flex items-center justify-center neon-glow-blue">
               <span className="text-cosmic-black font-bold text-sm">SP</span>
             </div>
             <span className="text-xl font-bold neon-text-blue animate-pulse-neon">spdreamlabs</span>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
-                className="text-cosmic-white hover:text-neon-purple transition-colors duration-200 font-medium hover:drop-shadow-lg"
+                to={link.href}
+                className={`transition-colors duration-200 font-medium hover:drop-shadow-lg ${
+                  location.pathname === link.href 
+                    ? "text-neon-purple neon-text-purple" 
+                    : "text-cosmic-white hover:text-neon-purple"
+                }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -74,14 +80,18 @@ const Header = () => {
           <nav className="md:hidden mt-4 py-4 border-t border-neon-blue/20 bg-cosmic-dark/50 rounded-lg backdrop-blur-sm">
             <div className="flex flex-col space-y-4">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.href}
-                  href={link.href}
-                  className="text-cosmic-white hover:text-neon-purple transition-colors duration-200 font-medium"
+                  to={link.href}
+                  className={`transition-colors duration-200 font-medium ${
+                    location.pathname === link.href 
+                      ? "text-neon-purple neon-text-purple" 
+                      : "text-cosmic-white hover:text-neon-purple"
+                  }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <Button variant="neon" className="mt-4">
                 Start Your Project

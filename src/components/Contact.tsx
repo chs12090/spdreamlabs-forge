@@ -45,30 +45,34 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-white">
-      <div className="container mx-auto px-4">
+    <section id="contact" className="py-20 bg-cosmic-deep relative overflow-hidden">
+      {/* Cosmic Background Effects */}
+      <div className="absolute inset-0 bg-gradient-cosmic opacity-40"></div>
+      <div className="absolute top-0 left-0 w-full h-full starfield opacity-15"></div>
+      
+      <div className="container mx-auto px-4 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-brand-dark mb-4">
-            Get in <span className="text-brand-primary">Touch</span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            Get in <span className="neon-text-purple">Touch</span>
           </h2>
-          <p className="text-xl text-brand-neutral max-w-3xl mx-auto">
-            Ready to start your next project? Let's discuss how we can help bring your vision to life.
+          <p className="text-xl text-cosmic-gray max-w-3xl mx-auto">
+            Ready to launch your cosmic project? Let's traverse the digital universe together and bring your galactic vision to life.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Contact Form */}
-          <Card className="border-2 hover:border-brand-primary/20 transition-colors">
+          <Card className="border-2 border-cosmic-deep hover:border-neon-purple/50 transition-colors bg-cosmic-dark/80 backdrop-blur-sm neon-glow-purple">
             <CardHeader>
-              <CardTitle className="text-2xl font-bold text-brand-dark">
+              <CardTitle className="text-2xl font-bold text-cosmic-white">
                 Send us a Message
               </CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-brand-dark mb-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-cosmic-white mb-2">
                     Your Name
                   </label>
                   <Input
@@ -77,14 +81,14 @@ const Contact = () => {
                     type="text"
                     value={formData.name}
                     onChange={handleInputChange}
-                    placeholder="Enter your full name"
-                    className="focus-brand"
+                    placeholder="Enter your cosmic identity"
+                    className="bg-cosmic-black/50 border-neon-blue/30 text-cosmic-white placeholder:text-cosmic-gray focus:border-neon-purple"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-brand-dark mb-2">
-                    Email Address
+                  <label htmlFor="email" className="block text-sm font-medium text-cosmic-white mb-2">
+                    Transmission Frequency
                   </label>
                   <Input
                     id="email"
@@ -92,32 +96,33 @@ const Contact = () => {
                     type="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    placeholder="Enter your email address"
-                    className="focus-brand"
+                    placeholder="your.signal@galaxy.space"
+                    className="bg-cosmic-black/50 border-neon-blue/30 text-cosmic-white placeholder:text-cosmic-gray focus:border-neon-purple"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-brand-dark mb-2">
-                    Message
+                  <label htmlFor="message" className="block text-sm font-medium text-cosmic-white mb-2">
+                    Cosmic Message
                   </label>
                   <Textarea
                     id="message"
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
-                    placeholder="Tell us about your project..."
+                    placeholder="Tell us about your interstellar project across the digital cosmos..."
                     rows={6}
-                    className="focus-brand"
+                    className="bg-cosmic-black/50 border-neon-blue/30 text-cosmic-white placeholder:text-cosmic-gray focus:border-neon-purple"
                   />
                 </div>
 
                 <Button 
                   type="submit"
-                  className="w-full bg-brand-primary hover:bg-brand-primary/90 text-white py-3"
+                  variant="neon"
                   size="lg"
+                  className="w-full py-3"
                 >
-                  Send Message
+                  Transmit Message
                 </Button>
               </form>
             </CardContent>
@@ -126,72 +131,69 @@ const Contact = () => {
           {/* Contact Information */}
           <div className="space-y-8">
             {/* Direct Contact */}
-            <Card className="border-2 hover:border-brand-primary/20 transition-colors">
+            <Card className="border-2 border-cosmic-deep hover:border-neon-blue/50 transition-colors bg-cosmic-dark/80 backdrop-blur-sm neon-glow-blue">
               <CardHeader>
-                <CardTitle className="text-2xl font-bold text-brand-dark">
-                  Contact Information
+                <CardTitle className="text-2xl font-bold text-cosmic-white">
+                  Cosmic Coordinates
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-brand-primary/10 rounded-full flex items-center justify-center">
-                    <Mail className="w-6 h-6 text-brand-primary" />
+                  <div className="w-12 h-12 bg-neon-blue/20 rounded-full flex items-center justify-center animate-glow">
+                    <Mail className="w-6 h-6 text-neon-blue" />
                   </div>
                   <div>
-                    <div className="font-semibold text-brand-dark">Email</div>
-                    <div className="text-brand-neutral">hello@spdreamlabs.com</div>
+                    <div className="font-semibold text-cosmic-white">Quantum Signal</div>
+                    <div className="text-cosmic-gray">hello@spdreamlabs.space</div>
                   </div>
                 </div>
 
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-brand-primary/10 rounded-full flex items-center justify-center">
-                    <Phone className="w-6 h-6 text-brand-primary" />
+                  <div className="w-12 h-12 bg-neon-purple/20 rounded-full flex items-center justify-center animate-glow">
+                    <Phone className="w-6 h-6 text-neon-purple" />
                   </div>
                   <div>
-                    <div className="font-semibold text-brand-dark">Phone</div>
-                    <div className="text-brand-neutral">+1 (555) 123-4567</div>
+                    <div className="font-semibold text-cosmic-white">Intergalactic Comm</div>
+                    <div className="text-cosmic-gray">+1 (555) COSMIC</div>
                   </div>
                 </div>
 
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-brand-primary/10 rounded-full flex items-center justify-center">
-                    <Calendar className="w-6 h-6 text-brand-primary" />
+                  <div className="w-12 h-12 bg-neon-cyan/20 rounded-full flex items-center justify-center animate-glow">
+                    <Calendar className="w-6 h-6 text-neon-cyan" />
                   </div>
                   <div>
-                    <div className="font-semibold text-brand-dark">Schedule a Call</div>
-                    <div className="text-brand-neutral">Book a free consultation</div>
+                    <div className="font-semibold text-cosmic-white">Stellar Consultation</div>
+                    <div className="text-cosmic-gray">Book a cosmic journey</div>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
             {/* Social Links */}
-            <Card className="border-2 hover:border-brand-primary/20 transition-colors">
+            <Card className="border-2 border-cosmic-deep hover:border-neon-purple/50 transition-colors bg-cosmic-dark/80 backdrop-blur-sm neon-glow-purple">
               <CardHeader>
-                <CardTitle className="text-2xl font-bold text-brand-dark">
-                  Follow Us
+                <CardTitle className="text-2xl font-bold text-cosmic-white">
+                  Connect Across the Galaxy
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex space-x-4">
                   <Button
-                    variant="outline"
+                    variant="glow"
                     size="icon"
-                    className="border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white"
                   >
                     <Linkedin className="w-5 h-5" />
                   </Button>
                   <Button
-                    variant="outline"
+                    variant="glow"
                     size="icon"
-                    className="border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white"
                   >
                     <Twitter className="w-5 h-5" />
                   </Button>
                   <Button
-                    variant="outline"
+                    variant="glow"
                     size="icon"
-                    className="border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white"
                   >
                     <Github className="w-5 h-5" />
                   </Button>
@@ -203,10 +205,11 @@ const Contact = () => {
             <div className="text-center">
               <Button 
                 size="lg"
-                className="bg-brand-accent hover:bg-brand-accent/90 text-white px-8 py-4 w-full"
+                variant="cosmic"
+                className="px-8 py-4 w-full group"
               >
-                <Calendar className="mr-2 w-5 h-5" />
-                Book a Call
+                <Calendar className="mr-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
+                Launch Mission Planning
               </Button>
             </div>
           </div>
